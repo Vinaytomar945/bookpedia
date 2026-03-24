@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookPedia - Profile</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient( #d8dde6e0);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 40px 20px;
+      color: #131212;
+    }
+
+    .profile-box {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 650px;
+      width: 100%;
+      backdrop-filter: blur(15px);
+      box-shadow: 0 0 25px rgba(0, 255, 128, 0.25);
+      transition: transform 0.3s;
+    }
+
+    .profile-box:hover {
+      transform: translateY(-5px);
+    }
+
+    h1 {
+      text-align: center;
+      color: #4a6fa5;
+      margin-bottom: 10px;
+      font-size: 28px;
+    }
+
+    h2 {
+      margin-top: 30px;
+      color: #1b0202;
+      border-left: 5px solid #00ff80;
+      padding-left: 10px;
+      font-size: 20px;
+    }
+
+    #welcome {
+      text-align: center;
+      color: #700808;
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: 600;
+      color: #111111;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.1);
+      color: #080808;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #00ff80;
+      outline: none;
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    button {
+      margin-top: 20px;
+      width: 100%;
+      background: #00ff80;
+      color: #000;
+      font-weight: 600;
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: all 0.3s;
+    }
+
+    button:hover {
+      background: #00cc66;
+      color: #360a0a;
+    }
+
+    .logout {
+      background: #ff4b4b;
+      margin-top: 15px;
+    }
+
+    .logout:hover {
+      background: #d93636;
+    }
+
+    .section {
+      margin-top: 25px;
+    }
+
+    .history {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 15px;
+      border-radius: 10px;
+      font-size: 15px;
+      color: #0c0404;
+      margin-top: 10px;
+      line-height: 1.6;
+      box-shadow: inset 0 0 10px rgba(0, 255, 128, 0.15);
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    @media (max-width: 600px) {
+      .profile-box {
+        padding: 25px;
+      }
+      h1 {
+        font-size: 24px;
+      }
+      h2 {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="profile-box">
+    <h1><i class="fa-solid fa-user"></i> BookPedia Profile</h1>
+    <p id="welcome"></p>
+
+    <form id="profileForm">
+      <h2><i class="fa-solid fa-id-card"></i> User Information</h2>
+      <label>Full Name:</label>
+      <input type="text" id="name">
+
+      <label>Date of Birth:</label>
+      <input type="date" id="dob">
+
+      <label>Gender:</label>
+      <select id="gender">
+        <option value="">Select</option>
+        <option>Male</option>
+        <option>Female</option>
+        <option>Other</option>
+      </select>
+
+      <label>ID Proof:</label>
+      <input type="text" id="idProof" placeholder="e.g. Aadhar, Passport">
+
+      <div class="section">
+        <h2><i class="fa-solid fa-book"></i> Reading History</h2>
+        <label>Favorite Book:</label>
+        <input type="text" id="favoriteBook">
+
+        <label>Last Book Read:</label>
+        <input type="text" id="lastBook">
+
+        <label>Hours Spent Reading Last Week:</label>
+        <input type="number" id="hoursRead">
+
+        <label>Purchased Books (comma separated):</label>
+        <textarea id="purchasedBooks" rows="3"></textarea>
+      </div>
+
+      <button type="button" onclick="saveProfile()">💾 Save Profile</button>
+    </form>
+
+    <button class="logout" onclick="logout()">🚪 Logout</button>
+
+    <div class="section">
+      <h2><i class="fa-solid fa-chart-line"></i> Profile Summary</h2>
+      <div class="history" id="profileSummary">
+        No details saved yet.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const loggedInUser = localStorage.getItem("loggedInUser");
+  
+    // If not logged in, redirect to login page
+    if (!loggedInUser) {
+      window.location.href = "login.html";
+    } else {
+      document.getElementById("welcome").innerText = `Hello, ${loggedInUser}!`;
+    }
+  
+    // Load profile if exists
+    function loadProfile() {
+      const savedProfile = JSON.parse(localStorage.getItem("profile_" + loggedInUser));
+      if (savedProfile) {
+        document.getElementById("name").value = savedProfile.name || "";
+        document.getElementById("dob").value = savedProfile.dob || "";
+        document.getElementById("gender").value = savedProfile.gender || "";
+        document.getElementById("idProof").value = savedProfile.idProof || "";
+        document.getElementById("favoriteBook").value = savedProfile.favoriteBook || "";
+        document.getElementById("lastBook").value = savedProfile.lastBook || "";
+        document.getElementById("hoursRead").value = savedProfile.hoursRead || "";
+        document.getElementById("purchasedBooks").value = savedProfile.purchasedBooks || "";
+        updateSummary(savedProfile);
+      }
+    }
+  
+    // Save profile + redirect
+    function saveProfile() {
+      const profileData = {
+        name: document.getElementById("name").value,
+        dob: document.getElementById("dob").value,
+        gender: document.getElementById("gender").value,
+        idProof: document.getElementById("idProof").value,
+        favoriteBook: document.getElementById("favoriteBook").value,
+        lastBook: document.getElementById("lastBook").value,
+        hoursRead: document.getElementById("hoursRead").value,
+        purchasedBooks: document.getElementById("purchasedBooks").value
+      };
+  
+      // Save to localStorage
+      localStorage.setItem("profile_" + loggedInUser, JSON.stringify(profileData));
+      updateSummary(profileData);
+  
+      // Show success message and redirect after 1 second
+      alert("✅ Profile saved successfully!");
+      setTimeout(() => {
+        window.location.href = "index.html"; // redirect to homepage
+      }, 1000);
+    }
+  
+    // Update summary section
+    function updateSummary(data) {
+      document.getElementById("profileSummary").innerHTML = `
+        <b>Name:</b> ${data.name || "-"} <br>
+        <b>DOB:</b> ${data.dob || "-"} <br>
+        <b>Gender:</b> ${data.gender || "-"} <br>
+        <b>ID Proof:</b> ${data.idProof || "-"} <br>
+        <b>Favorite Book:</b> ${data.favoriteBook || "-"} <br>
+        <b>Last Book Read:</b> ${data.lastBook || "-"} <br>
+        <b>Hours Read (last week):</b> ${data.hoursRead || "0"} <br>
+        <b>Purchased Books:</b> ${data.purchasedBooks || "-"} <br>
+      `;
+    }
+  
+    // Logout
+    function logout() {
+      localStorage.removeItem("loggedInUser");
+      window.location.href = "login.html";
+    }
+  
+    // Load saved data when page opens
+    loadProfile();
+  </script>
+  
+</body>
+</html>

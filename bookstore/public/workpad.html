@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bookstore - Workpad</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+/* Reset */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* Body & header */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
+}
+header {
+    background-color: #1e3a8a;
+    color: #fff;
+    padding: 15px 0;
+}
+header .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+header h1 { font-size: 24px; font-weight: 600; }
+header nav ul { list-style: none; display: flex; gap: 15px; }
+header nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 6px 10px;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+header nav ul li a:hover {
+    background-color: #3b82f6;
+}
+
+/* Workpad container */
+.workpad-container {
+    max-width: 1100px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+}
+.workpad-container h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 28px;
+    color: #1e3a8a;
+}
+
+/* Toolbar */
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 15px;
+    background-color: #f1f5f9;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: inset 0 0 5px rgba(0,0,0,0.05);
+}
+.toolbar button, .toolbar select, .toolbar input[type=color] {
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+    background: #fff;
+    transition: 0.3s;
+    font-size: 14px;
+}
+.toolbar button:hover, .toolbar select:hover, .toolbar input[type=color]:hover {
+    background-color: #e0e7ff;
+    border-color: #3b82f6;
+}
+.toolbar button i { pointer-events: none; font-size: 16px; }
+
+/* Editor */
+#editor {
+    width: 100%;
+    min-height: 450px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 20px;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-y: auto;
+    background-color: #fdfdfd;
+    transition: 0.3s;
+}
+#editor:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 10px rgba(59,130,246,0.3);
+}
+
+/* Footer */
+.workpad-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.workpad-footer button {
+    background-color: #1e3a8a;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: 500;
+}
+.workpad-footer button:hover {
+    background-color: #3b82f6;
+}
+.word-count {
+    font-size: 14px;
+    color: #555;
+}
+
+/* Responsive */
+@media(max-width: 700px){
+    .toolbar { flex-direction: column; gap: 6px; }
+    .workpad-footer { flex-direction: column; gap: 8px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <h1>Bookstore Workpad</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="categories.html">Categories</a></li>
+                <li><a href="workpad.html">Workpad</a></li>
+                <li><a href="sell.html">Sell Books</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<div class="workpad-container">
+    <h2>Create Your Book</h2>
+
+    <!-- Toolbar -->
+    <div class="toolbar">
+        <button onclick="format('bold')"><i class="fas fa-bold"></i></button>
+        <button onclick="format('italic')"><i class="fas fa-italic"></i></button>
+        <button onclick="format('underline')"><i class="fas fa-underline"></i></button>
+        <button onclick="format('strikeThrough')"><i class="fas fa-strikethrough"></i></button>
+        <select onchange="format('fontSize', this.value)">
+            <option value="">Font Size</option>
+            <option value="1">10px</option>
+            <option value="2">13px</option>
+            <option value="3">16px</option>
+            <option value="4">18px</option>
+            <option value="5">24px</option>
+            <option value="6">32px</option>
+            <option value="7">40px</option>
+        </select>
+        <select onchange="format('fontName', this.value)">
+            <option value="">Font Family</option>
+            <option value="Arial">Arial</option>
+            <option value="Georgia">Georgia</option>
+            <option value="Tahoma">Tahoma</option>
+            <option value="Verdana">Verdana</option>
+            <option value="Courier New">Courier New</option>
+        </select>
+        <input type="color" onchange="format('foreColor', this.value)">
+        <input type="color" onchange="format('hiliteColor', this.value)">
+        <button onclick="format('justifyLeft')"><i class="fas fa-align-left"></i></button>
+        <button onclick="format('justifyCenter')"><i class="fas fa-align-center"></i></button>
+        <button onclick="format('justifyRight')"><i class="fas fa-align-right"></i></button>
+        <button onclick="format('justifyFull')"><i class="fas fa-align-justify"></i></button>
+        <button onclick="format('insertUnorderedList')"><i class="fas fa-list-ul"></i></button>
+        <button onclick="format('insertOrderedList')"><i class="fas fa-list-ol"></i></button>
+        <button onclick="format('undo')"><i class="fas fa-undo"></i></button>
+        <button onclick="format('redo')"><i class="fas fa-redo"></i></button>
+    </div>
+
+    <!-- Editor -->
+    <div id="editor" contenteditable="true"></div>
+
+    <!-- Footer -->
+    <div class="workpad-footer">
+        <button id="saveBtn"><i class="fas fa-save"></i> Save</button>
+        <button id="loadBtn"><i class="fas fa-folder-open"></i> Load</button>
+        <button id="clearBtn"><i class="fas fa-trash"></i> Clear</button>
+        <div class="word-count" id="wordCount">Word Count: 0</div>
+    </div>
+</div>
+
+<script>
+const editor = document.getElementById("editor");
+const wordCountEl = document.getElementById("wordCount");
+
+// Format
+function format(command, value=null){
+    document.execCommand(command, false, value);
+    editor.focus();
+    updateWordCount();
+}
+
+// Word count
+function updateWordCount(){
+    let text = editor.innerText.trim();
+    let words = text.length>0 ? text.split(/\s+/).length : 0;
+    wordCountEl.textContent = `Word Count: ${words}`;
+}
+editor.addEventListener("input", updateWordCount);
+
+// Save, Load, Clear
+document.getElementById("saveBtn").addEventListener("click", ()=>{
+    localStorage.setItem("workpadContent", editor.innerHTML);
+    alert("✅ Content saved!");
+});
+document.getElementById("loadBtn").addEventListener("click", ()=>{
+    const saved = localStorage.getItem("workpadContent");
+    if(saved){
+        editor.innerHTML = saved;
+        updateWordCount();
+        alert("📂 Content loaded!");
+    }else{
+        alert("⚠️ No saved content.");
+    }
+});
+document.getElementById("clearBtn").addEventListener("click", ()=>{
+    if(confirm("Clear the workpad?")){
+        editor.innerHTML = "";
+        localStorage.removeItem("workpadContent");
+        updateWordCount();
+    }
+});
+
+// Load saved content on page load
+window.addEventListener("DOMContentLoaded", ()=>{
+    const saved = localStorage.getItem("workpadContent");
+    if(saved){
+        editor.innerHTML = saved;
+        updateWordCount();
+    }
+});
+</script>
+</body>
+</html>

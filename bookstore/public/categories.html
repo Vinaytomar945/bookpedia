@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Categories - BookPedia</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .category-header {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('images/category-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .category-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .category-header p {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+        
+        .category-filter {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+        }
+        
+        .filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .filter-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .filter-group select, .filter-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+        }
+        
+        .filter-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        
+        .category-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 30px;
+            overflow-x: auto;
+        }
+        
+        .category-tab {
+            padding: 12px 20px;
+            cursor: pointer;
+            white-space: nowrap;
+            border-bottom: 3px solid transparent;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        
+        .category-tab.active {
+            border-bottom-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+        
+        .category-tab:hover:not(.active) {
+            border-bottom-color: #ddd;
+        }
+        
+        .books-grid {
+            margin-bottom: 40px;
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 40px;
+            margin-bottom: 60px;
+        }
+        
+        .pagination a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            margin: 0 5px;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            transition: var(--transition);
+        }
+        
+        .pagination a:hover, .pagination a.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>BookPedia</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="categories.html" class="active">Categories</a></li>
+                    <li><a href="sell.html">Sell Books</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-buttons">
+                <a href="login.html" class="btn btn-outline">Login</a>
+                <a href="register.html" class="btn btn-primary">Register</a>
+                <a href="cart.html" class="cart-icon"><i class="fas fa-shopping-cart"></i> <span class="cart-count">0</span></a>
+            </div>
+        </div>
+    </header>
+
+    <section class="category-header">
+        <div class="container">
+            <h1>Browse Books by Category</h1>
+            <p>Discover thousands of books across various genres and categories. Find your next favorite read!</p>
+        </div>
+    </section>
+
+    <section class="container">
+        <div class="category-filter">
+            <div class="filter-row">
+                <div class="filter-group">
+                    <label for="search">Search</label>
+                    <input type="text" id="search" placeholder="Search by title, author, or ISBN">
+                </div>
+                <div class="filter-group">
+                    <label for="sort">Sort By</label>
+                    <select id="sort">
+                        <option value="relevance">Relevance</option>
+                        <option value="newest">Newest Arrivals</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="rating">Customer Rating</option>
+                        <option value="bestselling">Bestselling</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="price-range">Price Range</label>
+                    <select id="price-range">
+                        <option value="all">All Prices</option>
+                        <option value="under-10">Under $10</option>
+                        <option value="10-20">$10 - $20</option>
+                        <option value="20-30">$20 - $30</option>
+                        <option value="over-30">Over $30</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="format">Format</label>
+                    <select id="format">
+                        <option value="all">All Formats</option>
+                        <option value="hardcover">Hardcover</option>
+                        <option value="paperback">Paperback</option>
+                        <option value="ebook">eBook</option>
+                        <option value="audiobook">Audiobook</option>
+                    </select>
+                </div>
+            </div>
+            <div class="filter-buttons">
+                <button class="btn btn-outline">Reset Filters</button>
+                <button class="btn btn-primary">Apply Filters</button>
+            </div>
+        </div>
+
+        <div class="category-tabs">
+            <div class="category-tab active" data-category="all">All Categories</div>
+            <div class="category-tab" data-category="fiction">Fiction</div>
+            <div class="category-tab" data-category="non-fiction">Non-Fiction</div>
+            <div class="category-tab" data-category="science">Science</div>
+            <div class="category-tab" data-category="history">History</div>
+            <div class="category-tab" data-category="biography">Biography</div>
+            <div class="category-tab" data-category="children">Children's Books</div>
+            <div class="category-tab" data-category="mystery">Mystery & Thriller</div>
+            <div class="category-tab" data-category="romance">Romance</div>
+            <div class="category-tab" data-category="fantasy">Fantasy & Sci-Fi</div>
+            <div class="category-tab" data-category="business">Business</div>
+            <div class="category-tab" data-category="cooking">Cooking</div>
+        </div>
+
+        <div class="books-grid">
+            <!-- Fiction Books -->
+            <div class="book-card" data-category="fiction">
+                <div class="book-cover">
+                    <img src="images/book1.jpg" alt="The Great Gatsby">
+                    <div class="book-badge new">New</div>
+                </div>
+                <div class="book-info">
+                    <h3>The Great Gatsby</h3>
+                    <p class="author">F. Scott Fitzgerald</p>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span>(4.5)</span>
+                    </div>
+                    <div class="price">$12.99</div>
+                    <button class="btn btn-primary add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+            <div class="book-card" data-category="fiction">
+                <div class="book-cover">
+                    <img src="images/book2.jpg" alt="To Kill a Mockingbird">
+                    <div class="book-badge bestseller">Bestseller</div>
+                </div>
+                <div class="book-info">
+                    <h3>To Kill a Mockingbird</h3>
+                    <p class="author">Harper Lee</p>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <span>(5.0)</span>
+                    </div>
+                    <div class="price">$14.99</div>
+                    <button class="btn btn-primary add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+            <div class="book-card" data-category="fiction">
+                <div class="book-cover">
+                    <img src="images/book3.jpg" alt="1984">
+                </div>
+                <div class="book-info">
+                    <h3>1984</h3>
+                    <p class="author">George Orwell</p>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                        <span>(4.0)</span>
+                    </div>
+                    <div class="price">$11.99</div>
+                    <button class="btn btn-primary add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+            <div class="book-card" data-category="fiction">
+                <div class="book-cover">
+                    <img src="images/book4.jpg" alt="Pride and Prejudice">
+                    <div class="book-badge sale">Sale</div>
+                </div>
+                <div class="book-info">
+                    <h3>Pride and Prejudice</h3>
+                    <p class="author">Jane Austen</p>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                        <span>(4.0)</span>
+                    </div>
+                    <div class="price"><span class="original-price">$13.99</span> $9.99</div>
+                    <button class="btn btn-primary add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Non-Fiction Books -->
+            <div class="book-card" data-category="non-fiction">
+                <div class="book-cover">
+                    <img src="images/book5.jpg" alt="Sapiens">
+                </div>
+                <div class="book-info">
+                    <h3>Sapiens: A Brief History of Humankind</h3>
+                    <p class="author">Yuval Noah Harari</p>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span>(4.7)</span>
+                    </div>
+                    <div class="price">$16.99</div>
+                    <button class="btn btn-primary add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+            <div class="book-card" data-category="non-fiction">
+                <div class="book-cover">
+                    <img src="images/book6.jpg" alt="Educated">
+                    <div class="book-badge bestseller">Bestseller</div>
+                </div>
+                <div class="book-info">
+                    <h3>Educated: A Memoir</h3>
+                    <p class="author">Tara Westover</p>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <span>(4.8)</span>
+                    </div>
+                    <div class="price">$15.99</div>
+                    <button class="btn btn-primary add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Science Books -->
+            <div class="book-card" data-category="science">
+                <div class="book-cover">
+                    <img src="images/book7.jpg" alt="A Brief History of Time">
+                </div>
+                <div class="book-info">
+                    <h3>A Brief History of Time</h3>
+                    <p class="author">Stephen Hawking</p>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                        <span>(4.2)</span>
+                    </div>
+                    <div class="price">$13.99</div>
+                    <button class="btn btn-primary add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+            <div class="book-card" data-category="science">
+                <div class="book-cover">
+                    <img src="images/book8.jpg" alt="The Gene">
+                    <div class="book-badge new">New</div>
+                </div>
+                <div class="book-info">
+                    <h3>The Gene: An Intimate History</h3>
+                    <p class="author">Siddhartha Mukherjee</p>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span>(4.6)</span>
+                    </div>
+                    <div class="price">$18.99</div>
+                    <button class="btn btn-primary add-to-cart">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="pagination">
+            <a href="#" class="active">1</a>
+            <a href="#">2</a>
+            <a href="#">3</a>
+            <a href="#">4</a>
+            <a href="#">5</a>
+            <a href="#"><i class="fas fa-chevron-right"></i></a>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">What Our Customers Say</h2>
+            <div class="testimonials-slider">
+                <div class="testimonial">
+                    <div class="testimonial-content">
+                        <p>"मैंने BookPedia से कई किताबें खरीदी हैं। यह पुस्तकों की खरीद के लिए सबसे बेहतरीन जगह है।"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="images/user1.jpg" alt="User 1">
+                        <div>
+                            <h4>राजेश कुमार शर्मा</h4>
+                            <p>पुस्तक प्रेमी</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-content">
+                        <p>"किताबों की विस्तृत श्रेणियां और तेज डिलीवरी के लिए धन्यवाद। मैं हमेशा यहाँ से खरीदारी करती हूं।"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="images/user2.jpg" alt="User 2">
+                        <div>
+                            <h4>अनिता पटेल</h4>
+                            <p>नियमित ग्राहक</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-content">
+                        <p>"मैंने अपनी पुरानी किताबें यहाँ बेचीं और मुझे बहुत अच्छी कीमत मिली। सेवा बहुत अच्छी है।"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="images/user3.jpg" alt="User 3">
+                        <div>
+                            <h4>विनोद मेहता</h4>
+                            <p>विद्यार्थी</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="newsletter">
+        <div class="container">
+            <h2>Subscribe to Our Newsletter</h2>
+            <p>Get updates on new arrivals, special offers, and book recommendations.</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Your email address">
+                <button type="submit" class="btn btn-primary">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>BookPedia</h3>
+                    <p>Your one-stop destination for buying and selling books online.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="categories.html">Categories</a></li>
+                        <li><a href="sell.html">Sell Books</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Customer Service</h4>
+                    <ul>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="shipping.html">Shipping Policy</a></li>
+                        <li><a href="returns.html">Returns & Refunds</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Book Street, Reading City</li>
+                        <li><i class="fas fa-phone"></i> +91 9669840113</li>
+                        <li><i class="fas fa-envelope"></i> vinaytomar556@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 BookPedia. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Category tabs functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const categoryTabs = document.querySelectorAll('.category-tab');
+            const bookCards = document.querySelectorAll('.book-card');
+            
+            categoryTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Remove active class from all tabs
+                    categoryTabs.forEach(t => t.classList.remove('active'));
+                    
+                    // Add active class to clicked tab
+                    tab.classList.add('active');
+                    
+                    const category = tab.getAttribute('data-category');
+                    
+                    // Show/hide books based on category
+                    bookCards.forEach(card => {
+                        if (category === 'all' || card.getAttribute('data-category') === category) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            
+            // Get category from URL if present
+            const urlParams = new URLSearchParams(window.location.search);
+            const categoryParam = urlParams.get('category');
+            
+            if (categoryParam) {
+                const categoryTab = document.querySelector(`.category-tab[data-category="${categoryParam}"]`);
+                if (categoryTab) {
+                    categoryTab.click();
+                }
+            }
+            
+            // Filter functionality
+            const filterButton = document.querySelector('.filter-buttons .btn-primary');
+            filterButton.addEventListener('click', applyFilters);
+            
+            const resetButton = document.querySelector('.filter-buttons .btn-outline');
+            resetButton.addEventListener('click', resetFilters);
+            
+            function applyFilters() {
+                const searchTerm = document.getElementById('search').value.toLowerCase();
+                const sortBy = document.getElementById('sort').value;
+                const priceRange = document.getElementById('price-range').value;
+                const format = document.getElementById('format').value;
+                
+                // In a real application, this would filter the books based on the criteria
+                // For this demo, we'll just show a notification
+                showNotification('Filters applied!');
+            }
+            
+            function resetFilters() {
+                document.getElementById('search').value = '';
+                document.getElementById('sort').selectedIndex = 0;
+                document.getElementById('price-range').selectedIndex = 0;
+                document.getElementById('format').selectedIndex = 0;
+                
+                showNotification('Filters reset!');
+            }
+            
+            // Pagination functionality
+            const paginationLinks = document.querySelectorAll('.pagination a');
+            paginationLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    
+                    // Remove active class from all links
+                    paginationLinks.forEach(l => l.classList.remove('active'));
+                    
+                    // Add active class to clicked link
+                    link.classList.add('active');
+                    
+                    // In a real application, this would load the next page of books
+                    // For this demo, we'll just show a notification
+                    showNotification('Page changed!');
+                });
+            });
+        });
+    </script>
+</body>
+</html> 

@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sell Your Books - BookStore</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .sell-header {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('images/sell-header-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .sell-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .sell-header p {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+        
+        .sell-process {
+            padding: 60px 0;
+            background-color: white;
+        }
+        
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .process-step {
+            text-align: center;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .process-step:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .step-icon {
+            width: 80px;
+            height: 80px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 20px;
+            font-size: 2rem;
+        }
+        
+        .process-step h3 {
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .sell-form-section {
+            padding: 60px 0;
+            background-color: #f5f7fa;
+        }
+        
+        .sell-form {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .form-row {
+            margin-bottom: 20px;
+        }
+        
+        .form-row label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .form-row input, .form-row select, .form-row textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .form-row textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .form-row .input-group {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .form-row .input-group > div {
+            flex: 1;
+        }
+        
+        .form-row .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+        }
+        
+        .form-row .checkbox-group input {
+            width: auto;
+            margin-right: 10px;
+        }
+        
+        .file-upload {
+            border: 2px dashed var(--border-color);
+            padding: 30px;
+            text-align: center;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .file-upload:hover {
+            border-color: var(--primary-color);
+        }
+        
+        .file-upload i {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .file-upload p {
+            margin-bottom: 10px;
+        }
+        
+        .file-upload input {
+            display: none;
+        }
+        
+        .file-upload .btn {
+            margin-top: 10px;
+        }
+        
+        .form-submit {
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        .form-submit .btn {
+            padding: 12px 30px;
+            font-size: 1.1rem;
+        }
+        
+        .faq-section {
+            padding: 60px 0;
+            background-color: white;
+        }
+        
+        .faq-container {
+            max-width: 800px;
+            margin: 40px auto 0;
+        }
+        
+        .faq-item {
+            margin-bottom: 20px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .faq-question {
+            padding: 20px;
+            background-color: #f8f9fa;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+        }
+        
+        .faq-question i {
+            transition: transform 0.3s;
+        }
+        
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s, padding 0.3s;
+        }
+        
+        .faq-item.active .faq-question {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+        
+        .faq-item.active .faq-answer {
+            padding: 20px;
+            max-height: 1000px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>BookStore</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="categories.html">Categories</a></li>
+                    <li><a href="sell.html" class="active">Sell Books</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-buttons">
+                <a href="login.html" class="btn btn-outline">Login</a>
+                <a href="register.html" class="btn btn-primary">Register</a>
+                <a href="cart.html" class="cart-icon"><i class="fas fa-shopping-cart"></i> <span class="cart-count">0</span></a>
+            </div>
+        </div>
+    </header>
+
+    <section class="sell-header">
+        <div class="container">
+            <h1>Sell Your Books</h1>
+            <p>Turn your old books into cash. List your books for sale on our platform and reach thousands of readers.</p>
+        </div>
+    </section>
+
+    <section class="sell-process">
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3>List Your Books</h3>
+                    <p>Fill out the form with details about your books, including title, author, condition, and price.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3>Get Approved</h3>
+                    <p>Our team will review your listing to ensure it meets our quality standards.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <h3>Receive Orders</h3>
+                    <p>When someone purchases your book, you'll receive a notification to prepare it for shipping.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-icon">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <h3>Ship & Get Paid</h3>
+                    <p>Ship the book to the buyer and receive payment directly to your account.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="sell-form-section">
+        <div class="container">
+            <h2 class="section-title">List Your Book for Sale</h2>
+            <form class="sell-form" id="sellBookForm">
+                <div class="form-row">
+                    <label for="bookTitle">Book Title*</label>
+                    <input type="text" id="bookTitle" name="bookTitle" required>
+                </div>
+                <div class="form-row">
+                    <label for="author">Author*</label>
+                    <input type="text" id="author" name="author" required>
+                </div>
+                <div class="form-row">
+                    <div class="input-group">
+                        <div>
+                            <label for="isbn">ISBN</label>
+                            <input type="text" id="isbn" name="isbn" placeholder="Optional">
+                        </div>
+                        <div>
+                            <label for="year">Publication Year</label>
+                            <input type="number" id="year" name="year" placeholder="Optional">
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="input-group">
+                        <div>
+                            <label for="category">Category*</label>
+                            <select id="category" name="category" required>
+                                <option value="">Select a category</option>
+                                <option value="fiction">Fiction</option>
+                                <option value="non-fiction">Non-Fiction</option>
+                                <option value="science">Science</option>
+                                <option value="history">History</option>
+                                <option value="biography">Biography</option>
+                                <option value="children">Children's Books</option>
+                                <option value="mystery">Mystery & Thriller</option>
+                                <option value="romance">Romance</option>
+                                <option value="fantasy">Fantasy & Sci-Fi</option>
+                                <option value="business">Business</option>
+                                <option value="cooking">Cooking</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="condition">Condition*</label>
+                            <select id="condition" name="condition" required>
+                                <option value="">Select condition</option>
+                                <option value="new">New</option>
+                                <option value="like-new">Like New</option>
+                                <option value="very-good">Very Good</option>
+                                <option value="good">Good</option>
+                                <option value="acceptable">Acceptable</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="input-group">
+                        <div>
+                            <label for="format">Format*</label>
+                            <select id="format" name="format" required>
+                                <option value="">Select format</option>
+                                <option value="hardcover">Hardcover</option>
+                                <option value="paperback">Paperback</option>
+                                <option value="ebook">eBook</option>
+                                <option value="audiobook">Audiobook</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="price">Price ($)*</label>
+                            <input type="number" id="price" name="price" step="0.01" min="0.01" required>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <label for="description">Description*</label>
+                    <textarea id="description" name="description" placeholder="Provide details about the book, including any highlights, notes, or damage." required></textarea>
+                </div>
+                <div class="form-row">
+                    <label>Book Photos*</label>
+                    <div class="file-upload" id="fileUpload">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Drag & drop your photos here or click to browse</p>
+                        <p class="small">Upload at least 2 photos of your book (front cover, back cover, and any notable features)</p>
+                        <input type="file" id="bookPhotos" name="bookPhotos" accept="image/*" multiple required>
+                        <button type="button" class="btn btn-outline">Select Files</button>
+                    </div>
+                    <div id="uploadedFiles" class="mt-3"></div>
+                </div>
+                <div class="form-row">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="terms" name="terms" required>
+                        <label for="terms">I agree to the <a href="terms.html">Terms & Conditions</a> for selling books on BookStore.</label>
+                    </div>
+                </div>
+                <div class="form-submit">
+                    <button type="submit" class="btn btn-primary">List Book for Sale</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <section class="faq-section">
+        <div class="container">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How much does it cost to sell books on BookStore?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>BookStore charges a 10% commission on each sale. There are no listing fees or monthly subscription fees. You only pay when your book sells.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How do I get paid for my books?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>When your book sells, the payment is held in escrow until the buyer confirms receipt. Once confirmed, the funds (minus our commission) are transferred to your preferred payment method (PayPal, bank transfer, or store credit).</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Who pays for shipping?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>The buyer pays for shipping. You can choose to offer free shipping and include the cost in your book price, or you can set specific shipping rates based on location.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What types of books can I sell?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>You can sell almost any type of book, including textbooks, fiction, non-fiction, children's books, and more. However, we do not allow the sale of illegal, pirated, or explicit content. All listings are reviewed before being published.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How long does it take for my listing to be approved?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Most listings are approved within 24-48 hours. During busy periods, it may take up to 3 business days. You'll receive an email notification once your listing is approved or if any changes are needed.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">What Our Sellers Say</h2>
+            <div class="testimonials-slider">
+                <div class="testimonial">
+                    <div class="testimonial-content">
+                        <p>"मैंने BookPedia से कई किताबें खरीदी हैं। यह पुस्तकों की खरीद के लिए सबसे बेहतरीन जगह है।"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="images/user1.jpg" alt="User 1">
+                        <div>
+                            <h4>राजेश कुमार शर्मा</h4>
+                            <p>पुस्तक प्रेमी</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-content">
+                        <p>"किताबों की विस्तृत श्रेणियां और तेज डिलीवरी के लिए धन्यवाद। मैं हमेशा यहाँ से खरीदारी करती हूं।"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="images/user2.jpg" alt="User 2">
+                        <div>
+                            <h4>अनिता पटेल</h4>
+                            <p>नियमित ग्राहक</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-content">
+                        <p>"मैंने अपनी पुरानी किताबें यहाँ बेचीं और मुझे बहुत अच्छी कीमत मिली। सेवा बहुत अच्छी है।"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="images/user3.jpg" alt="User 3">
+                        <div>
+                            <h4>विनोद मेहता</h4>
+                            <p>विद्यार्थी</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="newsletter">
+        <div class="container">
+            <h2>Subscribe to Our Newsletter</h2>
+            <p>Get updates on new arrivals, special offers, and book recommendations.</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Your email address">
+                <button type="submit" class="btn btn-primary">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>BookStore</h3>
+                    <p>Your one-stop destination for buying and selling books online.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="categories.html">Categories</a></li>
+                        <li><a href="sell.html">Sell Books</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Customer Service</h4>
+                    <ul>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="shipping.html">Shipping Policy</a></li>
+                        <li><a href="returns.html">Returns & Refunds</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Book Street, Reading City</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> info@bookstore.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 BookStore. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // File upload functionality
+            const fileUpload = document.getElementById('fileUpload');
+            const fileInput = document.getElementById('bookPhotos');
+            const uploadedFiles = document.getElementById('uploadedFiles');
+            const browseButton = fileUpload.querySelector('.btn');
+            
+            browseButton.addEventListener('click', () => {
+                fileInput.click();
+            });
+            
+            fileUpload.addEventListener('dragover', (e) => {
+    e.preventDefault();
+
+    // get the CSS variable value
+    const primaryColor = getComputedStyle(document.documentElement)
+        .getPropertyValue('--primary-color')
+        .trim();
+
+    fileUpload.style.borderColor = primaryColor;
+    fileUpload.style.backgroundColor = '#f8f9fa';
+});
+
+            
+            fileUpload.addEventListener('dragleave', () => {
+                fileUpload.style.borderColor = '';
+                fileUpload.style.backgroundColor = '';
+            });
+            
+            fileUpload.addEventListener('drop', (e) => {
+                e.preventDefault();
+                fileUpload.style.borderColor = '';
+                fileUpload.style.backgroundColor = '';
+                
+                if (e.dataTransfer.files.length) {
+                    fileInput.files = e.dataTransfer.files;
+                    updateFileList();
+                }
+            });
+            
+            fileInput.addEventListener('change', updateFileList);
+            
+            function updateFileList() {
+                uploadedFiles.innerHTML = '';
+                
+                if (fileInput.files.length) {
+                    const fileList = document.createElement('div');
+                    fileList.className = 'file-list';
+                    
+                    for (let i = 0; i < fileInput.files.length; i++) {
+                        const file = fileInput.files[i];
+                        const fileItem = document.createElement('div');
+                        fileItem.className = 'file-item';
+                        fileItem.innerHTML = `
+                            <i class="fas fa-file-image"></i>
+                            <span>${file.name}</span>
+                        `;
+                        fileList.appendChild(fileItem);
+                    }
+                    
+                    uploadedFiles.appendChild(fileList);
+                }
+            }
+            
+            // FAQ accordion functionality
+            const faqItems = document.querySelectorAll('.faq-item');
+            
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                
+                question.addEventListener('click', () => {
+                    // Close all other items
+                    faqItems.forEach(otherItem => {
+                        if (otherItem !== item && otherItem.classList.contains('active')) {
+                            otherItem.classList.remove('active');
+                        }
+                    });
+                    
+                    // Toggle current item
+                    item.classList.toggle('active');
+                });
+            });
+            
+            // Form submission
+            const sellBookForm = document.getElementById('sellBookForm');
+            
+            sellBookForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                // In a real application, you would send the form data to a server
+                // For this demo, we'll just show a success message
+                showNotification('Your book has been submitted for review!');
+                sellBookForm.reset();
+                uploadedFiles.innerHTML = '';
+            });
+        });
+    </script>
+</body>
+</html> 

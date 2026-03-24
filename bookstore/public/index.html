@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookPedia - Buy and Sell Books</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>BookPedia</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="categories.html">Categories</a></li>
+                    <li><a href="sell.html">Sell Books</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-buttons">
+                <a href="login.html" class="btn btn-outline">Login</a>
+                <a href="register.html" class="btn btn-primary">Register</a>
+                <a href="cart.html" class="cart-icon"><i class="fas fa-shopping-cart"></i> <span class="cart-count">0</span></a>
+                <a href="profile.html" class="profile-icon"><i class="fas fa-user-circle"></i></a>
+            </div>
+        </div>
+    </header>
+
+    
+
+
+
+<!-- ✅ Profile Section -->
+<section class="user-profile">
+<div class="container">
+<div class="profile-box">
+    <h2><i class="fas fa-user"></i> Your Profile</h2>
+    <p id="profileName">Hello, Guest!</p>
+    <a href="profile.html" class="btn btn-primary">View Full Profile</a>
+</div>
+</div>
+</section>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Discover Your Next Favorite Book</h2>
+                <p>Browse thousands of books, buy new or used, and sell your old books.</p>
+                <div class="search-bar">
+                    <input type="text" placeholder="Search by title, author, or ISBN">
+                    <button class="btn btn-primary"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="featured-categories">
+        <div class="container">
+            <h2 class="section-title">Browse Categories</h2>
+            <div class="categories-grid">
+                <div class="category-card">
+                    <img src="images/fiction.jpg" alt="Fiction">
+                    <h3>Fiction</h3>
+                    <a href="categories.html?category=fiction" class="btn btn-outline">Browse</a>
+                </div>
+                <div class="category-card">
+                    <img src="images/non-fiction.jpg" alt="Non-Fiction">
+                    <h3>Non-Fiction</h3>
+                    <a href="categories.html?category=non-fiction" class="btn btn-outline">Browse</a>
+                </div>
+                <div class="category-card">
+                    <img src="images/science.jpg" alt="Science">
+                    <h3>Science</h3>
+                    <a href="categories.html?category=science" class="btn btn-outline">Browse</a>
+                </div>
+                <div class="category-card">
+                    <img src="images/history.jpg" alt="History">
+                    <h3>History</h3>
+                    <a href="categories.html?category=history" class="btn btn-outline">Browse</a>
+                </div>
+                <div class="category-card">
+                    <img src="images/biography.jpg" alt="Biography">
+                    <h3>Biography</h3>
+                    <a href="categories.html?category=biography" class="btn btn-outline">Browse</a>
+                </div>
+                <div class="category-card">
+                    <img src="images/children.jpg" alt="Children's Books">
+                    <h3>Children's Books</h3>
+                    <a href="categories.html?category=children" class="btn btn-outline">Browse</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="featured-books">
+        <div class="container">
+            <h2 class="section-title">Featured Books</h2>
+            <div class="books-grid">
+                <div class="book-card">
+                    <div class="book-cover">
+                        <img src="images/book1.jpg" alt="Book 1">
+                        <div class="book-badge new">New</div>
+                    </div>
+                    <div class="book-info">
+                        <h3>The Great Gatsby</h3>
+                        <p class="author">F. Scott Fitzgerald</p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span>(4.5)</span>
+                        </div>
+                        <div class="price">$12.99</div>
+                        <button class="btn btn-primary add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="book-card">
+                    <div class="book-cover">
+                        <img src="images/book2.jpg" alt="Book 2">
+                        <div class="book-badge bestseller">Bestseller</div>
+                    </div>
+                    <div class="book-info">
+                        <h3>To Kill a Mockingbird</h3>
+                        <p class="author">Harper Lee</p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>(5.0)</span>
+                        </div>
+                        <div class="price">$14.99</div>
+                        <button class="btn btn-primary add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="book-card">
+                    <div class="book-cover">
+                        <img src="images/book3.jpg" alt="Book 3">
+                    </div>
+                    <div class="book-info">
+                        <h3>1984</h3>
+                        <p class="author">George Orwell</p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <span>(4.0)</span>
+                        </div>
+                        <div class="price">$11.99</div>
+                        <button class="btn btn-primary add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="book-card">
+                    <div class="book-cover">
+                        <img src="images/book4.jpg" alt="Book 4">
+                        <div class="book-badge sale">Sale</div>
+                    </div>
+                    <div class="book-info">
+                        <h3>Pride and Prejudice</h3>
+                        <p class="author">Jane Austen</p>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <span>(4.0)</span>
+                        </div>
+                        <div class="price"><span class="original-price">$13.99</span> $9.99</div>
+                        <button class="btn btn-primary add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="view-more">
+                <a href="books.html" class="btn btn-outline">View All Books</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="sell-books">
+        <div class="container">
+            <div class="sell-content">
+                <h2>Have Books to Sell?</h2>
+                <p>Turn your old books into cash. List your books for sale on our platform and reach thousands of readers.</p>
+                <a href="sell.html" class="btn btn-primary">Start Selling</a>
+            </div>
+            <div class="sell-image">
+                <img src="images/sell-books.jpg" alt="Sell Books">
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">What Our Customers Say</h2>
+            <div class="testimonials-slider">
+                <div class="testimonial">
+                    <div class="testimonial-content">
+                        <p>"मैंने BookPedia से कई किताबें खरीदी हैं। यह पुस्तकों की खरीद के लिए सबसे बेहतरीन जगह है।"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="images/user1.jpg" alt="User 1">
+                        <div>
+                            <h4>राजेश कुमार शर्मा</h4>
+                            <p>पुस्तक प्रेमी</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-content">
+                        <p>"किताबों की विस्तृत श्रेणियां और तेज डिलीवरी के लिए धन्यवाद। मैं हमेशा यहाँ से खरीदारी करती हूं।"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="images/user2.jpg" alt="User 2">
+                        <div>
+                            <h4>अनिता पटेल</h4>
+                            <p>नियमित ग्राहक</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-content">
+                        <p>"मैंने अपनी पुरानी किताबें यहाँ बेचीं और मुझे बहुत अच्छी कीमत मिली। सेवा बहुत अच्छी है।"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="images/user3.jpg" alt="User 3">
+                        <div>
+                            <h4>विनोद मेहता</h4>
+                            <p>विद्यार्थी</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="newsletter">
+        <div class="container">
+            <h2>Subscribe to Our Newsletter</h2>
+            <p>Get updates on new arrivals, special offers, and book recommendations.</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Your email address">
+                <button type="submit" class="btn btn-primary">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>BookPedia</h3>
+                    <p>Your one-stop destination for buying and selling books online.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="categories.html">Categories</a></li>
+                        <li><a href="sell.html">Sell Books</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Customer Service</h4>
+                    <ul>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="shipping.html">Shipping Policy</a></li>
+                        <li><a href="returns.html">Returns & Refunds</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Book Street, Reading City</li>
+                        <li><i class="fas fa-phone"></i> +91 9669840113</li>
+                        <li><i class="fas fa-envelope"></i> vinaytomar556@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 BookPedia. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+        
+            // LOGIN CHECK
+            const user = localStorage.getItem("loggedInUser");
+            const profileNameEl = document.getElementById("profileName");
+            const headerButtons = document.querySelector(".header-buttons");
+        
+            if (user) {
+                if (profileNameEl) {
+                    profileNameEl.innerText = `नमस्ते, ${user}!`;
+                }
+        
+                if (headerButtons) {
+                    headerButtons.innerHTML = `
+                        <a href="#" id="logoutBtn" class="btn btn-outline">Logout</a>
+                        <a href="cart.html" class="cart-icon">
+                            <i class="fas fa-shopping-cart"></i> 
+                            <span class="cart-count">0</span>
+                        </a>
+                    `;
+        
+                    document.getElementById("logoutBtn").addEventListener("click", (e) => {
+                        e.preventDefault();
+                        localStorage.removeItem("loggedInUser");
+                        localStorage.removeItem("cart");
+                        alert("Logged out successfully!");
+                        location.reload();
+                    });
+                }
+        
+            } else {
+                if (profileNameEl) {
+                    profileNameEl.innerText = "नमस्ते, Guest!";
+                }
+            }
+        
+            // CART
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            if (!Array.isArray(cart)) cart = [];
+        
+            const cartCountEl = document.querySelector(".cart-count");
+        
+            function updateCartCount() {
+                const total = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+                if (cartCountEl) cartCountEl.innerText = total;
+            }
+        
+            updateCartCount();
+        
+            function getPrice(card) {
+                const priceText = card.querySelector(".price").innerText;
+                const prices = priceText.match(/\$[\d.]+/g);
+                return parseFloat(prices[prices.length - 1].replace("$", ""));
+            }
+        
+            document.querySelectorAll(".add-to-cart").forEach(btn => {
+                btn.addEventListener("click", () => {
+        
+                    if (!user) {
+                        alert("Login first!");
+                        window.location.href = "login.html";
+                        return;
+                    }
+        
+                    const card = btn.closest(".book-card");
+                    const title = card.querySelector("h3").innerText.trim();
+                    const price = getPrice(card);
+        
+                    const existing = cart.find(i => i.title === title);
+        
+                    if (existing) {
+                        existing.quantity = (existing.quantity || 1) + 1;
+                    } else {
+                        cart.push({ title, price, quantity: 1 });
+                    }
+        
+                    localStorage.setItem("cart", JSON.stringify(cart));
+                    updateCartCount();
+        
+                    alert(`${title} added to cart`);
+                });
+            });
+        
+            // SEARCH
+            const input = document.querySelector(".search-bar input");
+            const btn = document.querySelector(".search-bar button");
+        
+            function search() {
+                const val = input.value.trim();
+                if (val) {
+                    window.location.href = `categories.html?search=${encodeURIComponent(val)}`;
+                } else {
+                    alert("Enter something!");
+                }
+            }
+        
+            if (btn) btn.addEventListener("click", search);
+        
+            if (input) {
+                input.addEventListener("keypress", e => {
+                    if (e.key === "Enter") {
+                        e.preventDefault();
+                        search();
+                    }
+                });
+            }
+        
+        });
+        </script>
+    
+    
+        
+
+</body>
+</html>
+
+ 
